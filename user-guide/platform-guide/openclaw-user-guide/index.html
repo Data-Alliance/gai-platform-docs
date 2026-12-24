@@ -1,0 +1,2725 @@
+
+<!doctype html>
+<html lang="ko" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://data-alliance.github.io/gai-platform-docs/user-guide/platform-guide/openclaw-user-guide/">
+      
+      
+        <link rel="prev" href="../openwebui-comfyui/">
+      
+      
+        <link rel="next" href="../../gcube-cli/cli-overview/">
+      
+      
+        
+          <link rel="alternate" href="./" hreflang="ko">
+        
+          <link rel="alternate" href="../../../en/user-guide/platform-guide/openclaw-user-guide/" hreflang="en">
+        
+      
+      
+      <link rel="icon" href="../../../images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>OpenClaw 실행하기 - gcube Docs</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#gcube-openclaw" class="md-skip">
+          콘텐츠로 이동
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="상단/헤더">
+    <a href="https://gcube.ai/" title="gcube Docs" class="md-header__button md-logo" aria-label="gcube Docs" data-md-component="logo">
+      
+  <img src="../../../images/gcube_logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            gcube Docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              OpenClaw 실행하기
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="다크 모드로 전환"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="다크 모드로 전환" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="라이트 모드로 전환"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="라이트 모드로 전환" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="언어설정">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="ko" class="md-select__link">
+              한국어
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../en/user-guide/platform-guide/openclaw-user-guide/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="검색" placeholder="검색" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="검색">
+        
+        <button type="reset" class="md-search__icon md-icon" title="지우기" aria-label="지우기" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            검색 초기화
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="네비게이션" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="https://gcube.ai/" title="gcube Docs" class="md-nav__button md-logo" aria-label="gcube Docs" data-md-component="logo">
+      
+  <img src="../../../images/gcube_logo.svg" alt="logo">
+
+    </a>
+    gcube Docs
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    시작하기
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    시작하기
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sign-up/what-is-gcube/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    gcube란?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sign-up/sign-up/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    계정 만들기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sign-up/profile-settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    프로필 설정
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sign-up/account-settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    액세스 토큰 및 알림 설정
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sign-up/storage-management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    설정 (레지스트리 인증·외부 저장소)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sign-up/point-payment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    포인트 충전 및 결제 내역
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sign-up/provider-vs-consumer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    배포 모드와 공유 모드
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sign-up/support/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    고객 지원 및 공지사항
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GPU 워크로드 사용하기
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    GPU 워크로드 사용하기
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workload/workload-dashboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    워크로드 대시보드
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workload/register-workload/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    워크로드 생성하기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workload/multi-gpu-workload/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    멀티 GPU 워크로드 등록
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workload/example-multi-container/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    멀티 컨테이너 등록 예시
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workload/workload-templates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    워크로드 템플릿
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workload/deploy-workload/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    워크로드 배포
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workload/workload-detail/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    워크로드 관리 및 상세
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workload/schedule-deploy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    예약/스케줄 배포
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workload/ssh-terminal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    컨테이너 터미널·SSH 접속
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workload/vscode-extension/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    워크로드 VS Code 익스텐션
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workload/workload-monitoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    모니터링
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workload/check-usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    이용내역 확인
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workload/expense-history/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    워크로드 지출 내역
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workload/stop-workload/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    워크로드 종료
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    팀으로 사용하기
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    팀으로 사용하기
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../team/create-team/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    팀 만들기 및 전환
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../team/team-members/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    멤버 초대 및 역할
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../team/team-settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    팀 설정
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GPU 공유하기
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    GPU 공유하기
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../node/node-dashboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    노드 대시보드
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../node/connect-node/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    노드 연결하기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../node/agent-setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    에이전트 설치 및 세팅
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../node/start-stop-sharing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    공유 시작 및 중단
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../node/sharing-info/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    공유 정보 확인
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../node/set-price/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    가격 설정
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../node/check-income/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    수익 확인
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../node/check-monitoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    모니터링 확인
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../node/agent-monitoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    에이전트 모니터링 확인
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../node/troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    문제 해결 (Troubleshooting)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI 모델 실행하기
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    AI 모델 실행하기
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ollama-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ollama - 외부 API 버전
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ollama-ssh/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ollama - SSH 접속 버전
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../openwebui-comfyui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Open WebUI + ComfyUI 실행하기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpenClaw 실행하기
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpenClaw 실행하기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="목차">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      목차
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        진행 순서
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1단계 — 워크로드 생성 및 배포
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2단계 — 컨테이너 접속
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-ollama" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3단계 — Ollama 모델 다운로드
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-nodejs-npm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4단계 — Node.js 및 npm 설치
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-openclaw" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5단계 — OpenClaw 설치
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-openclaw" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6단계 — OpenClaw 온보딩
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6단계 — OpenClaw 온보딩">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        방법 1 — 명령 한 줄로 설정 (권장)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        방법 2 — 대화형 마법사
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-gcube-url" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7단계 — gcube 서비스 URL 접속 설정
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-openclaw-gateway" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8단계 — OpenClaw Gateway 실행
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9단계 — 웹 대시보드 접속
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-telegram" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10단계 — (선택) Telegram 연결
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11단계 — 문제 해결
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12단계 — 보안 주의사항
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    gcube CLI
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    gcube CLI
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gcube-cli/cli-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI 시작하기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gcube-cli/cli-configure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    설정 관리
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gcube-cli/cli-gpu/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GPU 목록 조회
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gcube-cli/cli-workload/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    워크로드 관리
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gcube-cli/cli-resource/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    리소스 모니터링
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gcube-cli/cli-point/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    포인트 조회
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gcube-cli/cli-credential/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    레지스트리 인증 관리
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gcube-cli/cli-examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    사용 예시
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="목차">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      목차
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        진행 순서
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1단계 — 워크로드 생성 및 배포
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2단계 — 컨테이너 접속
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-ollama" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3단계 — Ollama 모델 다운로드
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-nodejs-npm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4단계 — Node.js 및 npm 설치
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-openclaw" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5단계 — OpenClaw 설치
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-openclaw" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6단계 — OpenClaw 온보딩
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6단계 — OpenClaw 온보딩">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        방법 1 — 명령 한 줄로 설정 (권장)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        방법 2 — 대화형 마법사
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-gcube-url" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7단계 — gcube 서비스 URL 접속 설정
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-openclaw-gateway" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8단계 — OpenClaw Gateway 실행
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9단계 — 웹 대시보드 접속
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-telegram" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10단계 — (선택) Telegram 연결
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11단계 — 문제 해결
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12단계 — 보안 주의사항
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="gcube-openclaw"><strong>gcube에서 OpenClaw 설치 및 실행하기</strong></h1>
+<p>gcube 워크로드 환경에서 Ollama 기반 gemma4:e4b 모델을 실행하고,<br> OpenClaw Gateway 및 Control UI(웹 대시보드)를 구성하는 방법을 안내합니다.</p>
+<h2 id="_1"><strong>진행 순서</strong></h2>
+<p>이 가이드는 아래 순서로 진행됩니다.</p>
+<ol>
+<li>워크로드 생성 및 배포</li>
+<li>컨테이너 접속 (웹 터미널 또는 SSH)</li>
+<li>Ollama gemma4:e4b 모델 다운로드</li>
+<li>Node.js 및 npm 설치</li>
+<li>OpenClaw 설치</li>
+<li>OpenClaw 온보딩</li>
+<li>gcube 서비스 URL 접속 설정</li>
+<li>OpenClaw Gateway 실행</li>
+<li>웹 대시보드 접속</li>
+<li>(선택) Telegram 연결</li>
+<li>문제 해결</li>
+<li>보안 주의사항</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">검증 환경</p>
+<p>2026년 11월 기준 OpenClaw <code>2026.11.10</code>, Node.js <code>26.x</code> 환경에서 확인한 절차입니다.<br>
+OpenClaw는 업데이트가 잦으므로 명령어나 화면이 다르면 <a href="https://docs.openclaw.ai">OpenClaw 공식 문서</a>를 함께 확인하세요.</p>
+</div>
+<hr />
+<h2 id="1"><strong>1단계 — 워크로드 생성 및 배포</strong></h2>
+<p><strong>워크로드 배포 &gt; 워크로드 생성</strong>에서 아래 설정값으로 워크로드를 등록하고 <strong>즉시 배포</strong>합니다. (생성 방법: <a href="../../workload/register-workload/">워크로드 등록</a>)</p>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>설정값</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>레지스트리 유형</td>
+<td>Docker Hub (공개 이미지라 인증 정보 체크 불필요)</td>
+</tr>
+<tr>
+<td>컨테이너 이미지</td>
+<td><code>ollama/ollama:latest</code></td>
+</tr>
+<tr>
+<td>컨테이너 포트</td>
+<td><code>18789</code> (이미지 검증 후 자동 입력된 <code>11434</code>를 지우고 직접 입력)</td>
+</tr>
+<tr>
+<td>GPU</td>
+<td>VRAM 8GB 이상 + <strong>RAM 32GB 이상</strong> (예: TIER3 RTX 4060 Ti / RAM 32GB, TIER2 RTX 5090 / RAM 63GB)</td>
+</tr>
+<tr>
+<td>기타 옵션</td>
+<td>공유 메모리 <code>4</code> GB</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">권장 사양</p>
+<p>OpenClaw Gateway는 실행 중 약 2GB 이상의 메모리를 사용하고, Ollama 모델(gemma4:e4b, 약 6.6GB)도 함께 메모리를 씁니다.<br>
+RAM이 16GB인 GPU에서는 Gateway 실행 후 터미널 연결이 끊기는 등 불안정할 수 있으므로, GPU 선택 시 카드에 표시된 <strong>RAM이 32GB 이상</strong>인 GPU를 선택하세요.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code>18789</code> 포트는 <strong>OpenClaw Gateway</strong>와 <strong>Control UI</strong> 접속에 사용됩니다. Ollama는 컨테이너 내부에서 <code>11434</code> 포트로 그대로 동작하므로 따로 열 필요가 없습니다.</p>
+</div>
+<p><img alt="워크로드 생성 화면" src="../img/open-claw/001_gcube_%EC%9B%8C%ED%81%AC%EB%A1%9C%EB%93%9C%EC%83%9D%EC%84%B1.png" /></p>
+<p><img alt="공유 메모리 설정 화면" src="../img/open-claw/015_gcube_%EA%B3%B5%EC%9C%A0%EB%A9%94%EB%AA%A8%EB%A6%AC.png" /></p>
+<hr />
+<h2 id="2"><strong>2단계 — 컨테이너 접속</strong></h2>
+<p>워크로드가 <strong>실행</strong> 상태가 되면 상세 화면 컨테이너 행의 <strong>컨테이너 터미널</strong> 아이콘으로 웹 터미널에 접속합니다.<br>
+SSH를 사용하려면 <strong>SSH 접속</strong> 아이콘에서 공인 IP를 조회·등록한 뒤 표시되는 접속 정보로 접속합니다. (<a href="../../workload/ssh-terminal/">컨테이너 터미널·SSH 접속</a>)</p>
+<p><img alt="SSH 접속 정보 화면" src="../img/open-claw/002_SSH%EC%A0%91%EC%86%8D.png" /></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>ssh<span class="w"> </span>-p<span class="w"> </span><span class="o">[</span>SSH<span class="w"> </span>접속<span class="w"> </span>포트<span class="o">]</span><span class="w"> </span><span class="o">[</span>사용자<span class="w"> </span>아이디<span class="o">]</span>@entry.gcube.ai
+</code></pre></div>
+<p>PuTTY를 사용하는 경우 아이디와 비밀번호로 로그인합니다.</p>
+<p><img alt="PuTTY 접속 화면" src="../img/open-claw/003_putty%EC%A0%91%EC%86%8D.png" /></p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>PuTTY에서 붙여넣기는 <strong>마우스 오른쪽 클릭</strong>으로 할 수 있습니다.</p>
+</div>
+<hr />
+<h2 id="3-ollama"><strong>3단계 — Ollama 모델 다운로드</strong></h2>
+<p>아래 명령어로 <code>gemma4:e4b</code> 모델(약 6.6GB)을 다운로드합니다.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>ollama<span class="w"> </span>pull<span class="w"> </span>gemma4:e4b
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>ollama<span class="w"> </span>list
+</code></pre></div>
+<p><img alt="gemma4 모델 다운로드 화면" src="../img/open-claw/004_%EC%A0%AC%EB%A7%884%EB%AA%A8%EB%8D%B8%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C.png" /></p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p><code>ollama run gemma4:e4b</code>로 실행해 바로 대화해 볼 수도 있습니다. 채팅 화면에서는 <code>/bye</code> 명령어로 나갈 수 있습니다.</p>
+</div>
+<hr />
+<h2 id="4-nodejs-npm"><strong>4단계 — Node.js 및 npm 설치</strong></h2>
+<p>OpenClaw 설치를 위해 <strong>Node.js, npm, git</strong>을 설치합니다.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">DEBIAN_FRONTEND</span><span class="o">=</span>noninteractive
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>apt-get<span class="w"> </span>update<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>curl<span class="w"> </span>git
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>curl<span class="w"> </span>-fsSL<span class="w"> </span>https://deb.nodesource.com/setup_lts.x<span class="w"> </span><span class="p">|</span><span class="w"> </span>bash<span class="w"> </span>-
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>apt-get<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>nodejs
+</code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><code>DEBIAN_FRONTEND=noninteractive</code> 없이 설치하면 중간에 시간대(tzdata) 선택 화면이 나타나 설치가 멈춥니다. 이 경우 지역 번호와 도시 번호를 입력하면 계속 진행됩니다.</p>
+</div>
+<p><img alt="패키지 업데이트 화면" src="../img/open-claw/005_%ED%8C%A8%ED%82%A4%EC%A7%80%EC%97%85%EB%8D%B0%EC%9D%B4%ED%8A%B8.png" /></p>
+<p>설치 완료 후 아래 명령어로 정상 설치 여부를 확인합니다.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>node<span class="w"> </span>-v
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>npm<span class="w"> </span>-v
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>git<span class="w"> </span>--version
+</code></pre></div>
+<hr />
+<h2 id="5-openclaw"><strong>5단계 — OpenClaw 설치</strong></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>npm<span class="w"> </span>i<span class="w"> </span>-g<span class="w"> </span>openclaw<span class="w"> </span>--allow-scripts<span class="o">=</span>@google/genai,esbuild,protobufjs,openclaw
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>openclaw<span class="w"> </span>--version
+</code></pre></div>
+<p><img alt="OpenClaw 설치 화면" src="../img/open-claw/009_%EC%98%A4%ED%94%88%ED%81%B4%EB%A1%9C%EC%84%A4%EC%B9%98.png" /></p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>최신 npm은 패키지 설치 스크립트를 기본으로 실행하지 않습니다. <code>--allow-scripts</code> 없이 설치하면 <code>install-scripts ... not yet covered by allowScripts</code> 경고가 표시되고, 번들 플러그인 설치 단계가 건너뛰어져 온보딩 중 플러그인 오류가 날 수 있습니다.</p>
+</div>
+<hr />
+<h2 id="6-openclaw"><strong>6단계 — OpenClaw 온보딩</strong></h2>
+<p>온보딩은 모델 공급자, Gateway, 워크스페이스를 설정하는 초기 설정 단계입니다.</p>
+<h3 id="1_1"><strong>방법 1 — 명령 한 줄로 설정 (권장)</strong></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>openclaw<span class="w"> </span>onboard<span class="w"> </span>--non-interactive<span class="w"> </span>--accept-risk<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">  </span>--auth-choice<span class="w"> </span>ollama<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">  </span>--gateway-bind<span class="w"> </span>lan<span class="w"> </span>--gateway-port<span class="w"> </span><span class="m">18789</span><span class="w"> </span>--gateway-auth<span class="w"> </span>token<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">  </span>--skip-channels<span class="w"> </span>--skip-daemon<span class="w"> </span>--skip-search<span class="w"> </span>--skip-skills<span class="w"> </span>--skip-hooks<span class="w"> </span>--skip-health
+</code></pre></div>
+<p>실행이 끝나면 <code>Default Ollama model: gemma4:e4b</code>와 <code>Updated config: ~/.openclaw/openclaw.json</code>이 표시됩니다. 컨테이너에 받아 둔 Ollama 모델이 기본 모델로 자동 선택되고, Gateway 접속용 토큰이 자동 생성됩니다.</p>
+<h3 id="2_1"><strong>방법 2 — 대화형 마법사</strong></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>openclaw<span class="w"> </span>onboard
+</code></pre></div>
+<p><img alt="OpenClaw 온보드 화면" src="../img/open-claw/010_%EC%98%A4%ED%94%88%ED%81%B4%EB%A1%9C%EC%98%A8%EB%B3%B4%EB%93%9C.png" /></p>
+<p>질문에 따라 선택합니다. 모델 공급자는 <strong>Ollama</strong>, 기본 모델은 <strong><code>gemma4:e4b</code></strong>, Gateway bind는 <strong>lan</strong>, 포트는 <strong>18789</strong>, 인증은 <strong>token</strong>으로 설정합니다.</p>
+<p><img alt="OpenClaw 온보드 재실행 화면" src="../img/open-claw/011_%EC%98%A4%ED%94%88%ED%81%B4%EB%A1%9C%EC%98%A8%EB%B3%B4%EB%93%9C.png" /></p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>온보드 설정 중 <code>default model</code>에서는 정확한 <strong><code>gemma4:e4b</code></strong> 모델을 선택해야 합니다.</p>
+</div>
+<hr />
+<h2 id="7-gcube-url"><strong>7단계 — gcube 서비스 URL 접속 설정</strong></h2>
+<p>gcube의 HTTP 서비스는 프록시를 거쳐 <code>https://xxxxxxxx.service.gcube.ai:포트번호</code> 형태의 주소로 연결됩니다. 이 주소로 Control UI에 접속하려면 OpenClaw 설정 파일에 두 가지를 추가해야 합니다.</p>
+<table>
+<thead>
+<tr>
+<th>설정</th>
+<th>값</th>
+<th>설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gateway.trustedProxies</code></td>
+<td><code>["127.0.0.1", "::1"]</code></td>
+<td>컨테이너 내부 프록시를 신뢰할 프록시로 등록</td>
+</tr>
+<tr>
+<td><code>gateway.controlUi.allowedOrigins</code></td>
+<td><code>["https://xxxxxxxx.service.gcube.ai:포트번호"]</code></td>
+<td>워크로드 상세 화면 <strong>HTTP 서비스</strong>의 서비스 URL (끝의 <code>/</code> 제외)</td>
+</tr>
+</tbody>
+</table>
+<p>아래 명령어의 <code>&lt;서비스_URL&gt;</code>을 실제 서비스 URL로 바꿔 실행합니다.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nv">SERVICE_URL</span><span class="o">=</span><span class="s2">"&lt;서비스_URL&gt;"</span><span class="w">   </span><span class="c1"># 예: https://xxxxxxxx.service.gcube.ai:24999</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>node<span class="w"> </span>-e<span class="w"> </span><span class="s1">'</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="s1">const fs = require("fs");</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="s1">const f = process.env.HOME + "/.openclaw/openclaw.json";</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="s1">const c = JSON.parse(fs.readFileSync(f));</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="s1">c.gateway.trustedProxies = ["127.0.0.1", "::1"];</span>
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="s1">c.gateway.controlUi = { ...(c.gateway.controlUi || {}), allowedOrigins: [process.argv[1]] };</span>
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="s1">fs.writeFileSync(f, JSON.stringify(c, null, 2));</span>
+<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="s1">console.log(c.gateway);</span>
+<a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a><span class="s1">'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$SERVICE_URL</span><span class="s2">"</span>
+</code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><code>trustedProxies</code>를 설정하지 않으면 서비스 URL로 접속했을 때 <code>Proxy client attribution is required</code> (<code>proxy_attribution_required</code>) 오류가 표시됩니다.<br>
+<code>allowedOrigins</code>에는 <code>http://...:18789</code>가 아니라 gcube가 발급한 <strong>https 서비스 URL</strong>을 입력해야 합니다.</p>
+</div>
+<hr />
+<h2 id="8-openclaw-gateway"><strong>8단계 — OpenClaw Gateway 실행</strong></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1"># 백그라운드 실행 (터미널을 닫아도 유지)</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>nohup<span class="w"> </span>openclaw<span class="w"> </span>gateway<span class="w"> </span>&gt;<span class="w"> </span>/tmp/openclaw-gateway.log<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="c1"># 로그 확인 ([gateway] ready 가 보이면 실행 완료)</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>tail<span class="w"> </span>-f<span class="w"> </span>/tmp/openclaw-gateway.log
+</code></pre></div>
+<p>Gateway를 다시 시작해야 하면 기존 프로세스를 종료한 뒤 다시 실행합니다.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>openclaw<span class="w"> </span>gateway<span class="w"> </span>stop<span class="w"> </span><span class="o">||</span><span class="w"> </span>pkill<span class="w"> </span>-f<span class="w"> </span>openclaw
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>ps<span class="w"> </span>-ef<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>openclaw
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>nohup<span class="w"> </span>openclaw<span class="w"> </span>gateway<span class="w"> </span>&gt;<span class="w"> </span>/tmp/openclaw-gateway.log<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">&amp;</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>이전 Gateway가 남아 있으면 <code>Another gateway (pid ...) already owns this state directory</code> 메시지와 함께 새 Gateway가 시작되지 않습니다.</p>
+</div>
+<hr />
+<h2 id="9"><strong>9단계 — 웹 대시보드 접속</strong></h2>
+<ol>
+<li>워크로드 상세 화면 <strong>HTTP 서비스</strong>의 서비스 URL을 클릭합니다.</li>
+<li>
+<p><strong>This Gateway expects its token</strong> 화면이 표시되면, 터미널에서 아래 명령어로 Gateway 토큰을 확인합니다.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>openclaw<span class="w"> </span>gateway<span class="w"> </span>auth-token<span class="w"> </span>--show
+</code></pre></div>
+</li>
+<li>
+<p>출력된 토큰을 <strong>Gateway secret</strong> 입력란에 붙여 넣고 <strong>Connect</strong>를 클릭합니다.</p>
+</li>
+</ol>
+<p><img alt="웹 대시보드 접속 화면" src="../img/open-claw/013_%EC%9B%B9%EB%8C%80%EC%8B%9C%EB%B3%B4%EB%93%9C%EC%A0%91%EC%86%8D.png" /></p>
+<p>OpenClaw 웹 대시보드에서는 에이전트와 대화하고, 설정 확인 및 수정, 연결된 기능을 사용할 수 있습니다.</p>
+<p><img alt="OpenClaw 웹 대시보드 화면" src="../img/open-claw/014_%EC%98%A4%ED%94%88%ED%81%B4%EB%A1%9C%EC%9B%B9%EB%8C%80%EC%8B%9C%EB%B3%B4%EB%93%9C.png" /></p>
+<hr />
+<h2 id="10-telegram"><strong>10단계 — (선택) Telegram 연결</strong></h2>
+<p>Telegram으로 OpenClaw를 사용하려면 Telegram BotFather에서 봇을 만들고 봇 토큰을 발급받은 뒤 채널을 설정합니다.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>openclaw<span class="w"> </span>configure
+</code></pre></div>
+<p>채널 설정에서 Telegram을 선택하고 봇 토큰을 입력한 뒤 Gateway를 다시 시작합니다. Telegram에서 봇에게 메시지를 보내면 Pairing Code가 표시되며, 아래 명령어로 승인합니다.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>openclaw<span class="w"> </span>pairing<span class="w"> </span>approve<span class="w"> </span>telegram<span class="w"> </span>&lt;PAIRING_CODE&gt;
+</code></pre></div>
+<p><img alt="Telegram Pairing 화면" src="../img/open-claw/012_%ED%85%94%EB%A0%88%EA%B7%B8%EB%9E%A8%ED%8E%98%EC%96%B4%EB%A7%81.png" /></p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>봇 토큰과 Pairing Code는 외부에 노출하지 않도록 주의하세요.</p>
+</div>
+<hr />
+<h2 id="11"><strong>11단계 — 문제 해결</strong></h2>
+<table>
+<thead>
+<tr>
+<th>문제</th>
+<th>원인</th>
+<th>해결 방법</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>서비스 URL 접속 시 <code>proxy_attribution_required</code> 오류</td>
+<td>gcube 프록시를 신뢰하도록 설정하지 않음</td>
+<td>7단계의 <code>gateway.trustedProxies</code> 설정 후 Gateway 재시작</td>
+</tr>
+<tr>
+<td>Control UI 접속 차단(origin 오류)</td>
+<td><code>controlUi.allowedOrigins</code>가 서비스 URL과 다름</td>
+<td><code>allowedOrigins</code>에 <code>https://xxxxxxxx.service.gcube.ai:포트번호</code> 입력</td>
+</tr>
+<tr>
+<td>웹 대시보드 접속 불가</td>
+<td>컨테이너 포트·bind 설정 불일치</td>
+<td>워크로드 컨테이너 포트 <code>18789</code>, <code>gateway.bind</code>는 <code>lan</code>, <code>gateway.port</code>는 <code>18789</code>인지 확인</td>
+</tr>
+<tr>
+<td>Node.js 설치 중 멈춤</td>
+<td>tzdata 시간대 선택 대기</td>
+<td><code>export DEBIAN_FRONTEND=noninteractive</code> 후 다시 설치</td>
+</tr>
+<tr>
+<td>플러그인 오류 발생</td>
+<td>npm 설치 스크립트 미실행</td>
+<td>5단계의 <code>--allow-scripts</code> 옵션으로 재설치</td>
+</tr>
+<tr>
+<td>Gateway가 시작되지 않음</td>
+<td>이전 Gateway 프로세스가 남아 있음</td>
+<td><code>openclaw gateway stop</code> 또는 <code>pkill -f openclaw</code> 후 재실행</td>
+</tr>
+<tr>
+<td>모델 실행 실패</td>
+<td>Ollama 모델 미다운로드</td>
+<td><code>ollama pull gemma4:e4b</code> 실행</td>
+</tr>
+<tr>
+<td>Pairing 실패</td>
+<td>요청 코드 불일치</td>
+<td>최신 Pairing 요청을 다시 확인</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>OpenClaw는 자주 업데이트되는 서비스이므로 명령어, 설정 항목, 화면 구성이 변경될 수 있습니다. <br>문서와 다른 문제가 발생하면 <a href="https://docs.openclaw.ai">OpenClaw 공식 문서</a>를 먼저 확인하세요.</p>
+</div>
+<hr />
+<h2 id="12"><strong>12단계 — 보안 주의사항</strong></h2>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<ul>
+<li>Gateway 토큰은 외부에 공개하지 않습니다. 서비스 URL과 토큰을 알면 누구나 대시보드에 접속할 수 있습니다.</li>
+<li>Telegram 봇 토큰, Pairing Code는 문서나 채팅에 남기지 않습니다.</li>
+<li><code>allowedOrigins</code>에는 실제 사용하는 서비스 URL만 입력합니다.</li>
+<li>사용이 끝나면 워크로드를 <strong>배포 중지</strong>해 Gateway를 종료합니다. 외부 저장소를 연결하지 않았다면 종료 시 설치한 OpenClaw와 모델이 삭제됩니다.</li>
+</ul>
+</div>
+<hr />
+<div style="text-align: center;">
+<p><a class="md-button md-button--primary" href="../../gcube-cli/cli-overview/">gcube CLI 시작하기 →</a>
+<a class="md-button" href="../../workload/workload-dashboard/">워크로드 사용하기 →</a></p>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  맨위로
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tracking", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "navigation.instant"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\ud074\ub9bd\ubcf4\ub4dc\uc5d0 \ubcf5\uc0ac\ub428", "clipboard.copy": "\ud074\ub9bd\ubcf4\ub4dc\ub85c \ubcf5\uc0ac", "search.result.more.one": "\uc774 \ubb38\uc11c\uc5d0\uc11c 1\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.more.other": "\uc774 \ubb38\uc11c\uc5d0\uc11c #\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.none": "\uac80\uc0c9\uc5b4\uc640 \uc77c\uce58\ud558\ub294 \ubb38\uc11c\uac00 \uc5c6\uc2b5\ub2c8\ub2e4", "search.result.one": "1\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.other": "#\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.placeholder": "\uac80\uc0c9\uc5b4\ub97c \uc785\ub825\ud558\uc138\uc694", "search.result.term.missing": "\ud3ec\ud568\ub418\uc9c0 \uc54a\uc740 \uac80\uc0c9\uc5b4", "select.version": "\ubc84\uc804 \uc120\ud0dd"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

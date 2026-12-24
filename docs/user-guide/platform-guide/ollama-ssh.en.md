@@ -1,81 +1,83 @@
-# **Ollama User Guide - SSH Access Version**
+# **Ollama User Guide - SSH Version**
 
 ## **Before You Begin**
 
-The following items must be ready before following this guide.
+To follow this guide, you need the following.
 
 | Item | Description |
 | --- | --- |
 | gcube account | Sign up at [gcube.ai](https://gcube.ai/) |
-| SSH terminal program | PuTTY or equivalent terminal program |
-| Credit balance | GPU usage costs apply on the gcube platform (billed hourly) |
+| SSH terminal program | Built-in terminal SSH (Windows 10 1809 or later, macOS, Linux) or an SSH client such as PuTTY |
+| Points | Points are deducted for GPU usage time ([Add Points](../sign-up/point-payment.en.md)) |
 
 !!! tip
-    **PuTTY Download**: Available for free at [https://www.putty.org](https://www.putty.org).
+    PuTTY can be downloaded for free from the official site [putty.org](https://www.putty.org).
 
 ---
 
 ## **Overview**
 
-### **What is Ollama?**
+### **What Is Ollama?**
 
-Ollama is a platform that lets you download and run open-source AI language models in a local environment.
-This guide walks you through running Ollama on gcube's cloud GPU environment and using the Llama3 model via SSH access.
+Ollama is a platform that lets you download and run open-source AI language models locally.<br>
+This guide shows how to run Ollama on gcube's cloud GPU environment, connect over SSH, and use the Llama3 model.
 
-Representative AI models available in Ollama:
+Popular AI models available in Ollama include:
 
-| Model | Developer | Features |
+| Model | Developer | Strengths |
 | --- | --- | --- |
 | Llama 3 | Meta | Excellent natural language processing |
 | Phi 3 | Microsoft Research | Strong reasoning and language understanding |
-| Mistral | Mistral AI | Optimized for various language tasks |
+| Mistral | Mistral AI | Optimized for a wide range of language tasks |
 | Gemma 2 | Google | Strong at natural language processing and generation |
 | CodeGemma | Google | Specialized in code generation and completion |
 
+!!! note "About the screenshots"
+    The console screenshots in this guide were taken with the console set to Korean. The menus and buttons are in the same places in the English console.
+
 ---
 
-## **Step 0 — Create and Log In to gcube Account**
+## **Step 0 — Create a gcube Account and Log In**
 
 ### **0-1. Sign Up**
 
-Go to [https://gcube.ai](https://gcube.ai/) and click the **"Sign Up"** button in the upper right.
-Complete email verification to create your account.
+Go to [https://gcube.ai](https://gcube.ai/) and click the **Sign Up** button at the top right.
+For details, see [Create an Account](../sign-up/sign-up.en.md).
 
 ### **0-2. Log In**
 
 After signing up, log in on the same page.
 
-### **0-3. Check Credits**
+### **0-3. Check Your Points**
 
-gcube charges based on GPU usage time. Check your credit balance on the dashboard before use.
+gcube deducts points based on GPU usage time. Check your points at the top right of the screen before you start.
 
-!!! warning "Billing Notice"
-    Workloads are **billed hourly from the time of deployment until stopped**.
-    Always stop the workload after use. Refer to Step 4 for instructions.
-
----
-
-## **Step 1 — Register Workload on gcube**
-
-### **1-1. Access Workload Page**
-
-Go to [https://gcube.ai/ko/demand/workload/list](https://gcube.ai/ko/demand/workload/list).
-
-① Register a new workload or ② select an existing one to modify.
-
-![New workload registration screen](img/ollama-ssh/사용자_가이드_SSH접속_01.jpg)
+!!! warning "Billing notice"
+    A workload is **billed by the hour from deployment until you stop it**.<br>
+    Always stop the workload after use. For how to stop it, see **Step 4** below.
 
 ---
 
-### **1-2. Enter Description**
+## **Step 1 — Create a Workload on the gcube Platform**
 
-Enter the **workload name**.
+### **1-1. Open the Workload Page**
+
+In the left menu of the gcube console, go to **Deploy Workloads > Workloads**, then click the **Create Workload** button at the top right.
+(You can also go directly to **Deploy Workloads > Create Workload** in the left menu.)
+
+![Create workload screen](img/ollama-ssh/사용자_가이드_SSH접속_01.jpg)
+
+---
+
+### **1-2. Enter a Description**
+
+In Step1. Basic Settings, enter a **Workload Description**, then click **Next Step**.
 
 ```
 Example: ollama
 ```
 
-![Workload description input screen](img/ollama-ssh/사용자_가이드_SSH접속_02.jpg)
+![Workload description screen](img/ollama-ssh/사용자_가이드_SSH접속_02.jpg)
 
 ---
 
@@ -87,37 +89,38 @@ Enter the following in order.
 | --- | --- |
 | Registry Type | Docker Hub |
 | Container Image | `ollama/ollama:latest` |
-| Container Port | `11434` (auto-filled after image validation) |
+| Container Port | `11434` (filled in automatically after image verification) |
 
 !!! tip
-    After entering the container image, click **Validate Image** next to it.
-    Once validation is complete, the container port (`11434`) will be filled in automatically.
-
-    Official image reference: [https://hub.docker.com/r/ollama/ollama](https://hub.docker.com/r/ollama/ollama)
+    `ollama/ollama` is a public image, so you do not need to check **Registry credentials**. (If you have registered Docker Hub credentials, the box is checked automatically.)<br>
+    After entering the container image, click **Verify Image** next to it. When verification completes, the container port (`11434`) is filled in automatically.<br>
+    Official image: [https://hub.docker.com/r/ollama/ollama](https://hub.docker.com/r/ollama/ollama)
 
 ![Container settings screen](img/ollama-ssh/사용자_가이드_SSH접속_03.jpg)
 
 ---
 
-### **1-4. Options Settings**
+### **1-4. Optional Settings**
 
-No additional options need to be configured for this guide. Refer to the table below for descriptions of each option.
+You do not need to set anything under **Optional Settings** on the same screen for this guide. See below for what each item means.
 
 | Option | Description |
 | --- | --- |
-| Container Command | Command to run when the container starts (Dockerfile CMD) |
-| Max Concurrent Connections | Maximum number of users that can connect simultaneously |
-| Container Environment Variables | Environment variables used inside the container (Dockerfile ENV) |
-| Personal Storage | Dedicated storage that persists data even if the container restarts or is deleted |
-| Registry Authentication | Authentication settings for accessing private container image registries |
+| Container Command | Command that runs when the container starts (CMD in a Dockerfile, blank by default) |
+| Container Environment Variables | Environment variables used inside the container (ENV in a Dockerfile) |
+| Storage | Storage registered in **Settings > External storage** and the container mount path. Data is kept even after the workload ends |
+| Max Concurrent Connections | Number of requests one container handles at the same time (default 4) |
 
-![Options settings screen](img/ollama-ssh/사용자_가이드_SSH접속_04.jpg)
+!!! note
+    To connect from an external app such as Chatbox through the API, enter the environment variables `OLLAMA_HOST=0.0.0.0` and `OLLAMA_ORIGINS=*`. (See [Ollama User Guide - External API Version](ollama-api.en.md).)
+
+![Optional settings screen](img/ollama-ssh/사용자_가이드_SSH접속_04.jpg)
 
 ---
 
-### **1-5. Select GPU Specs**
+### **1-5. Select a GPU**
 
-Select the GPU specs that match your use case.
+In Step3. GPU Settings, click the GPU that fits your purpose.
 
 | Tier | Description |
 | --- | --- |
@@ -125,119 +128,128 @@ Select the GPU specs that match your use case.
 | Tier 2 | High reliability |
 | Tier 3 | Individual users |
 
-!!! tip "Recommendation"
-    If this is your first time, select **Tier 2 — RTX 5090**. This guide's examples are based on that spec.
+!!! tip "Setup used in this guide"
+    Llama3 (8B, about 4.7GB) runs on an 8GB GPU. This guide uses a **TIER3 RTX 5060 (8GB)**.
 
-![GPU specs selection screen](img/ollama-ssh/사용자_가이드_SSH접속_05.jpg)
-
----
-
-### **1-6. Final Confirmation and Deploy**
-
-Check the **estimated hourly cost** for the selected specs.
-
-!!! info "Billing Information"
-    The amount shown is the **maximum hourly rate**. You are billed proportionally to actual usage time, so always stop the workload after testing.
-
-Select **'Deploy Immediately'** to complete registration and deployment.
-
-![Estimated cost confirmation screen](img/ollama-ssh/사용자_가이드_SSH접속_06.jpg)
+![GPU selection screen](img/ollama-ssh/사용자_가이드_SSH접속_05.jpg)
 
 ---
 
-## **Step 2 — Run Llama3 Model**
+### **1-6. Review and Deploy**
 
-### **2-1. Check Created Workload**
+!!! note "Step4. Other Options"
+    This step sets additional options such as the Istio proxy, minimum CUDA version, and shared memory.<br>
+    If you have no special requirements, leave the defaults and click **Next Step**.
 
-Click the workload name on the workload page to enter the detail screen.
+In Step5. Final Deployment, check your settings and the **Estimated Total**.
 
-![Workload info screen](img/ollama-ssh/사용자_가이드_SSH접속_07.jpg)
+!!! info "Pricing"
+    The estimated total is based on using the workload 24 hours a day for 30 days.<br>
+    Points are actually deducted only for the time you use, so always stop the workload after testing.
 
-Key items available on the detail screen:
+If everything is correct, select **Immediate Deploy** in **Deploy Method** and click the **Deploy** button.
 
-- **Overview**: Workload number, status, service URL, etc.
-- **Container**: Image, port, creation/deploy/termination timestamps, etc.
-- **GPU Specs**: GPU information, etc.
-- **Deployment Status**: Pod status, container logs, terminal, SSH info, etc.
-
-![Workload detail screen](img/ollama-ssh/사용자_가이드_SSH접속_08.jpg)
+![Estimated total screen](img/ollama-ssh/사용자_가이드_SSH접속_06.jpg)
 
 ---
 
-### **2-2. Check SSH Connection Info**
+## **Step 2 — Run the Llama3 Model**
 
-When the pod status shows ① **'Running'**, click ② **Container SSH**.
+### **2-1. Check the Created Workload**
+
+After you click Deploy, you are taken to the **Workloads** screen. When the status changes from **Deploying** to **Running**, click the workload name to open the detail screen.
+
+![Workload information screen](img/ollama-ssh/사용자_가이드_SSH접속_07.jpg)
+
+The main items on the detail screen are as follows. (For details, see [Manage Workloads and Details](../workload/workload-detail.en.md).)
+
+- **Workload information**: Status, container image, GPU, points used, and more
+- **HTTP Services**: The service URL you can access from outside
+- **Container list**: **Logs**, **Container terminal**, and **SSH access** icons for each container
+
+![Workload details screen](img/ollama-ssh/사용자_가이드_SSH접속_08.jpg)
+
+---
+
+### **2-2. Check the SSH Connection Information**
+
+When the container status is **Running**, click the **SSH access** (key) icon in the container row.
 
 !!! tip
-    Immediately after deployment, it may take a few minutes for the pod to be ready.
-    Wait until the status shows 'Running' before proceeding.
+    Right after deployment, it can take a few minutes to download the image and prepare the container. Wait until the status is **Running** before you continue.
 
-Look up ③ the public IP and ④ register the connection info to see the SSH connection details:
+In the **Container SSH Connection** pop-up, click the **Search Public IP** button to fill in your PC's public IP, then click **Register**. The following SSH connection information is shown.
 
-- **IP Address**
-- **Port**
-- **Username**
-- **Password**
+- **SSH Connection URL** (`entry.gcube.ai`)
+- **SSH Connection Port**
+- **User ID**
+- **User Password**
+- **SSH Connection Command** (a command you can paste into a terminal as is)
 
-Note this information down. You will enter it into the terminal program in the next step.
+Note this information. You will enter it in the terminal program in the next step. (For details, see [Container Terminal and SSH Access](../workload/ssh-terminal.en.md).)
 
-![Container SSH access screen](img/ollama-ssh/사용자_가이드_SSH접속_09.jpg)
+![Container SSH connection screen](img/ollama-ssh/사용자_가이드_SSH접속_09.jpg)
 
-![Container SSH connection info screen](img/ollama-ssh/사용자_가이드_SSH접속_10.jpg)
+![Container SSH connection information](img/ollama-ssh/사용자_가이드_SSH접속_10.jpg)
 
 ---
 
-### **2-3. Connect via PuTTY**
+### **2-3. Connect to the Container over SSH**
 
-Launch PuTTY and enter the SSH connection information you noted above.
+If you use **built-in terminal SSH**, copy the **SSH Connection Command** from the pop-up, paste it into a terminal (Command Prompt, PowerShell, Terminal), and enter the password.
 
-| No. | PuTTY Field | Value |
+```bash
+ssh -p [SSH Connection Port] [User ID]@entry.gcube.ai
+```
+
+If you use **PuTTY**, run PuTTY and enter the SSH connection information you checked above.
+
+| No. | PuTTY field | Value |
 | --- | --- | --- |
-| 1 | Host Name | IP address from SSH connection info |
-| 2 | Port | Port number from SSH connection info |
+| 1 | Host Name | SSH Connection URL (`entry.gcube.ai`) |
+| 2 | Port | SSH Connection Port |
 
-![Terminal program settings screen](img/ollama-ssh/사용자_가이드_SSH접속_11.jpg)
+![Terminal program settings](img/ollama-ssh/사용자_가이드_SSH접속_11.jpg)
 
-Click **Open** to launch the terminal window.
-Enter ③ the username and ④ the password in order to connect to the container.
+Click the **Open** button to open a terminal window.<br>
+Enter ③ the User ID at `login as:`, then ④ the password to connect to the container. (The password is not shown on screen as you type.)
 
-![Terminal running screen](img/ollama-ssh/사용자_가이드_SSH접속_12.jpg)
+![Terminal screen](img/ollama-ssh/사용자_가이드_SSH접속_12.jpg)
 
 ---
 
-### **2-4. Download and Run Llama3 Model**
+### **2-4. Download and Run the Llama3 Model**
 
-Enter the following command in the terminal. The model is approximately **4.7GB** and may take a few minutes to download.
+!!! tip
+    Instead of SSH, you can run the same commands in the **Container terminal** (web terminal) on the workload detail screen.
+
+Enter the following command in the terminal. The model is about **4.7GB**, and the download may take a few minutes.
 
 ```bash
 ollama run llama3
 ```
 
-![Terminal installation complete screen](img/ollama-ssh/사용자_가이드_SSH접속_13.jpg)
+![Installation complete screen](img/ollama-ssh/사용자_가이드_SSH접속_13.jpg)
 
-Once the download is complete, the model will start automatically and you can chat with the AI directly in the terminal.
+When the download completes, the model runs automatically, and you can chat with the AI right in the terminal.
 
 ---
 
 ## **Step 3 — Chat with Llama3**
 
-After running the model, type your question in the terminal and Llama3 will respond. You can ask in natural language just like with ChatGPT.
+When the model is running, type a question at the `>>>` prompt. Ask in natural language, and Llama3 replies.
 
-**Usage Example**
-
-```
-Q: How to make pizza?
-```
+**Example**
 
 ```
-A:
-Ingredients:
-- 2 cups of warm water
-- 1 tablespoon of sugar
-...
+>>> How to make pizza? Answer in 3 short steps.
+Here's how to make pizza in 3 short steps:
+
+**Step 1: Prepare the Crust**
+Make or buy a pizza crust, and roll it out to your desired thickness. ...
 ```
 
-![Llama3 running screen](img/ollama-ssh/사용자_가이드_SSH접속_14.jpg)
+![Llama3 running](img/ollama-ssh/사용자_가이드_SSH접속_14.jpg)
 
 To end the conversation, enter the following command.
 
@@ -247,56 +259,53 @@ To end the conversation, enter the following command.
 
 ---
 
-## **Step 4 — Stop and Delete Workload**
+## **Step 4 — Stop and Delete the Workload**
 
-!!! warning "Important"
-    If you do not stop the workload, **charges will continue to accrue** even when not in use.
+!!! warning "Be sure to check"
+    If you do not stop the workload, **points keep being deducted** even while you are not using it.
 
-### **4-1. Stop Workload**
+### **4-1. Stop the Workload**
 
-Click the **"Stop Deployment"** button for the running workload in workload management.
-When the status changes to **'Deployment Stopped'**, billing stops.
+In **Workloads**, click the **Stop** button of the running workload, then click **Confirm** in the confirmation pop-up.
+When the workload status changes to **Stopping** and then **Finished**, point deduction stops.
 
 !!! tip
-    After stopping, you may need to re-download the model when restarting.
-    If you use it frequently, consider keeping it running and deleting it when done instead of stopping.
+    If no external storage is connected, you need to download the model again when you redeploy after stopping. To keep the model, connect storage in [Settings (Registry Credentials, External Storage)](../sign-up/storage-management.en.md) and select it under **Storage** when creating the workload.
 
-![Stop workload screen](img/ollama-ssh/사용자_가이드_SSH접속_15.jpg)
+![Stop screen](img/ollama-ssh/사용자_가이드_SSH접속_15.jpg)
 
-### **4-2. Delete Workload**
+### **4-2. Delete the Workload**
 
-If you no longer need the workload, **delete** it from the workload list.
-Deleting removes all data inside the container (including downloaded models).
+If you no longer need it, hover over the finished workload card and click the **trash** icon to delete it.
 
 ---
 
 ## **Troubleshooting (FAQ)**
 
-**Q. The pod status is not changing to 'Running'.**
+**Q. The workload status does not change to 'Running'.**
 
-Some preparation time is needed immediately after deployment. Try refreshing the page after a few minutes.
-If still not resolved, check the **container logs in the Deployment Status tab**.
+The workload needs some time to start after deployment. Refresh the page after a few minutes.<br>
+If that does not help, click the **Logs** icon in the container list on the workload detail screen to check the container logs.
 
-**Q. PuTTY connection is failing.**
+**Q. I cannot connect over SSH.**
 
-Check the following in order:
+Check the following in order.
 
-1. Confirm the workload pod status is **'Running'**
-2. Verify the IP address and Port number are entered correctly
-3. Re-check the connection info on the SSH info screen and try again
+1. The workload status is **Running**
+2. The connection address (`entry.gcube.ai`) and port number are entered correctly
+3. Your PC's current public IP is the same as the registered public IP (if it changed, click **Delete** in the pop-up and register again)
 
-**Q. Model download is too slow.**
+**Q. The model download is too slow.**
 
-The Llama3 model is approximately 4.7GB.
-It may take time depending on network conditions. Do not close the terminal and wait until the download is complete.
+The Llama3 model is about 4.7GB.<br>
+It may take a while depending on the network. Do not close the terminal; wait until it completes.
 
 **Q. Do I need to reinstall the model after stopping and restarting the workload?**
 
-If you **Stop** the container and restart it, existing data may not be preserved.
-If you **Delete** it, you must re-download the model.
+If no external storage is connected, the data inside the container is not kept when you redeploy after **Stop**, so you need to download the model again.
 
 ---
 
 <div style="text-align: center;" markdown>
-[Next: Run ComfyUI + WebUI →](openwebui-comfyui.en.md){ .md-button .md-button--primary }
+[Next: Run Open WebUI + ComfyUI →](openwebui-comfyui.en.md){ .md-button .md-button--primary }
 </div>

@@ -1,33 +1,38 @@
-# **Stop Workload**
+# **Stop a Workload**
 
-Stop a deployed workload.
+Stop a running workload.
 
 !!! tip
-    Stopping a workload halts point deductions.
-    Make sure to save your data before stopping.
+    When you stop a workload, point deduction stops.<br>
+    Before stopping, make sure your data has been saved.
 
 !!! warning
-    If no backup storage is configured, all data and the environment from the running workload will be deleted upon termination.
-    Set up Personal Storage in Storage Management beforehand.
+    If no external storage is connected, all data and the environment you were working in are deleted when the workload stops.<br>
+    Connect storage in **Settings > External storage** in advance, and select it under **Storage** when creating the workload.
 
 ## **How to Stop**
 
-1. Click the Stop Deployment button for the workload you want to stop in the workload list.
+1. In the left menu, go to **Deploy Workloads > Workloads** and find the workload to stop.
+1. Click the **Stop** button on the workload card or at the top of the detail screen.
 ![001_stop-workload.png](img_en/stop-workload/001_stop-workload.png)
-2. Click the Confirm button in the confirmation popup.
-3. The workload status will change from Deployed → Stopped and the service will be terminated.
+1. Click **Confirm** in the **Workload Stop** pop-up.
 ![002_stop-workload.png](img_en/stop-workload/002_stop-workload.png)
+1. The workload status changes in the order **Running → Stopping → Finished**, and the service stops. A finished workload can be run again with the **Deploy** button.
+![003_stop-workload.png](img_en/stop-workload/003_stop-workload.png)
 
-## **How to Preserve Data After Stopping**
+!!! tip "Automatic stop"
+    To stop automatically at a set time, add a **Stop** rule in [Scheduled Deployment](schedule-deploy.en.md).
 
-To preserve data after stopping a workload, you must connect Personal Storage in advance and configure it when registering the workload.
+## **How to Keep Data After Stopping**
 
-- Storage Management → Register personal backup storage connection
-- When registering a workload → Select the storage under the Personal Storage field
+To keep data after a workload stops, connect external storage in advance and set it when creating the workload.
+
+- Connect storage in **Settings > External storage** ([Settings (Registry Credentials, External Storage)](../sign-up/storage-management.en.md))
+- In Step 2 of workload creation → **Storage**, select the storage and enter the container mount path
 
 ---
 
 <div style="text-align: center;" markdown>
-[Run AI Models →](../platform-guide/ollama-api.en.md){ .md-button .md-button--primary }
-[Share GPU →](../node/node-dashboard.en.md){ .md-button }
+[Next: Use as a Team →](../team/create-team.en.md){ .md-button .md-button--primary }
+[Run AI Models →](../platform-guide/ollama-api.en.md){ .md-button }
 </div>

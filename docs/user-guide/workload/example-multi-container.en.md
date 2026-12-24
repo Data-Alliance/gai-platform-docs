@@ -1,93 +1,97 @@
-# **Multi-Container Registration Example**
+# **Multi-container Example**
 
-Configure multiple containers with different settings in a single workload.
+Configure several containers with different settings in one workload.
 
 !!! tip
-    Multi-container allows you to register containers A and B — with different images or settings — together in one workload.
-    It is also possible to configure multiple containers using the same image.
+    Multi-container means registering containers A and B, with different images or settings, together in one workload.<br> You can also configure several copies of the same image.
 
 ---
 
-## **What is Multi-Container?**
+## **What Is Multi-container?**
 
-A configuration that registers two or more containers in a single workload.
-Each container can have **independently configured images, ports, environment variables, and commands**.
+A configuration that registers two or more containers in one workload.<br> Each container can **set its image, port, environment variables, command, and more independently**.
 
 | Configuration | Container A | Container B |
 |---|---|---|
-| Image | `ollama/ollama:latest` | `open-webui/open-webui:latest` |
+| Image | `ollama/ollama:latest` | `ghcr.io/open-webui/open-webui:ollama` |
 | Role | LLM inference server | Chat UI |
 | Port | 11434 | 8080 |
 
 !!! note
-    Adding more containers does not increase costs — billing is based on the allocated GPU.
-    As long as replicas are not added, the GPU cost ceiling remains unchanged, and all containers share the allocated GPU resources.
+    Even with more containers, the cost is calculated based on the allocated GPU.<br> Unless you add replicas, the GPU cost ceiling does not change, and the containers share the allocated GPU resources.
 
-!!! warning "Do not confuse Replicas with Multi-Container"
-    In gcube, **replicas** refer to the number of GPUs deployed in parallel within a single workload.
-    Multi-container is separate — it is a method of configuring **multiple containers with different roles** within one workload.
+!!! warning "Do not confuse replicas with multiple containers"
+    In gcube, a **replica** is a unit for running one workload on multiple GPUs in parallel.<br> Multi-container is separate from this: it **configures several containers with different roles** inside one workload.
 
 ---
 
-## **Registration Example — Ollama + Open WebUI**
+## **Example — Ollama + Open WebUI**
 
-An example of configuring Ollama (inference server) and Open WebUI (chat interface) together in a single workload.
+This example configures Ollama (inference server) and Open WebUI (chat interface) together in one workload.
 
-### **① First Container Setup (Ollama)**
+### **① First Container (Ollama)**
 
 | Item | Value |
 |---|---|
 | Registry Type | Docker Hub |
 | Container Image | `ollama/ollama:latest` |
-| Container Port | 11434 (auto-filled) |
+| Container Port | 11434 (filled in when the image is verified) |
 
-![Screenshot: First container setup](img_en/example-multi-container/001_example-multi-container.png)
+![001_example-multi-container](img_en/example-multi-container/001_example-multi-container.png)
 
-### **② Add Second Container**
+!!! tip
+    `ollama/ollama` is a public image, so you do not need to check **Registry credentials**. If Docker Hub credentials are registered, the box is checked automatically.
 
-1. Click the **Add Container** button.
+### **② Add a Second Container**
 
-    ![Screenshot: Add container button](img_en/example-multi-container/002_example-multi-container.png)
+1. In Step 2 of workload creation, click the **+** button next to the **Container #1** tab.
 
-2. Enter the second container information.
+    ![002_example-multi-container](img_en/example-multi-container/002_example-multi-container.png)
+
+2. Enter the second container's information.
 
     | Item | Value |
     |---|---|
     | Registry Type | GitHub |
-    | Container Image | `open-webui/open-webui:ollama` |
-    | Container Port | 8080 (auto-filled) |
+    | Container Image | `ghcr.io/open-webui/open-webui:ollama` |
+    | Container Port | 8080 (filled in when the image is verified) |
 
-    ![Screenshot: Second container setup](img_en/example-multi-container/003_example-multi-container.png)
+    ![003_example-multi-container](img_en/example-multi-container/003_example-multi-container.png)
 
-### **③ Select GPU**
+    !!! note
+        After verification, a GitHub image is shown without the `ghcr.io/` prefix (`open-webui/open-webui:ollama`).
+
+### **③ GPU Settings**
 
 | Item | Value |
 |---|---|
-| GPU Model | RTX 5090 |
-| GPU Memory | 32GB |
+| GPU | TIER2 RTX 5090 × 1 / 32GB |
+| Replica | 1 |
 
-![Screenshot: GPU selection](img_en/example-multi-container/004_example-multi-container.png)
+![004_example-multi-container](img_en/example-multi-container/004_example-multi-container.png)
 
-### **④ Complete Registration**
+!!! note
+    The screenshot shows a different GPU (Tier3 RTX5060) because the RTX 5090 was not available at the time of capture. Select the GPU that fits your models.
 
-1. Confirm the estimated total cost.
+### **④ Final Deployment**
 
-    ![Screenshot: Estimated total cost](img_en/example-multi-container/005_example-multi-container.png)
+1. In the **Container Settings** summary, click the **Container #1 / #2** tabs to check each container's settings, and check the estimated total.
 
-2. Select immediate deployment and click the **Register** button.
+    ![005_example-multi-container](img_en/example-multi-container/005_example-multi-container.png)
+
+2. Select **Immediate Deploy** as the deploy method and click the **Deploy** button.
 
 ---
 
-## **Post-Deployment Check**
+## **Check After Deployment**
 
-Confirm that all registered containers are running in the **Deployment Status** tab of the workload details.
-![Screenshot: Deployment status tab — container running confirmation](img_en/example-multi-container/006_example-multi-container.png)
+On the workload detail screen, check that both containers are running in the container list under the node and in **Events**. You can find the service URL of each container in the **HTTP Services** section. ([Manage Workloads and Details](workload-detail.en.md))
 
 !!! warning
-    If inter-container communication is required (e.g., Open WebUI → Ollama calls), verify port and environment variable settings in advance.
+    If the containers need to communicate with each other (e.g., Open WebUI calling Ollama), check the port and environment variable settings in advance.
 
 ---
 
 <div style="text-align: center;" markdown>
-[Next: Deploy Workload →](deploy-workload.en.md){ .md-button .md-button--primary }
+[Next: Workload Templates →](workload-templates.en.md){ .md-button .md-button--primary }
 </div>

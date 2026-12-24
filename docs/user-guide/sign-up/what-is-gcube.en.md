@@ -1,65 +1,66 @@
-# What is gcube?
+# **What is gcube?**
 
-> A **GPU sharing cloud platform** that connects developers who need GPU power with providers who have idle GPUs to spare.
+> A **GPU sharing cloud platform** that connects developers who need GPUs with providers who have idle GPUs.
 
 ---
 
-## Why gcube
+## **Why gcube?**
 
-High-performance GPUs are essential for AI model training, deep learning inference, and video rendering.  
-Yet public cloud costs remain prohibitive — while idle GPU capacity sits unused across the globe.
+AI model training, deep learning inference, and video rendering all require high-performance GPUs.<br>
+Yet public clouds are expensive, while idle GPU resources sit unused in many places.
 
 gcube solves both problems at once.
 
-- **Consumers** — Cut GPU costs by up to 90% compared to traditional cloud providers
-- **Providers** — Monetize idle GPUs and generate additional revenue
+- **Consumers** — Save up to 90% compared to existing GPU clouds
+- **Providers** — Earn extra income by sharing GPUs you are not using
 
 ---
 
-## What you can run on gcube
+## **What You Can Do with gcube**
 
 | Workload | Description |
-|----------|-------------|
-| **AI/ML Training** | Train and fine-tune deep learning models |
-| **LLM Inference** | Serve open-source models with Ollama, vLLM, and more |
-| **Video Rendering** | Run GPU-accelerated rendering pipelines |
-| **Jupyter Environment** | Interactive notebook-based research and experimentation |
+|----------|------|
+| **AI/ML training** | Train and fine-tune deep learning models |
+| **LLM inference** | Serve open-source models with Ollama, vLLM, and more |
+| **Video rendering** | Run GPU-accelerated rendering pipelines |
+| **Jupyter environment** | Interactive, notebook-based research environment |
+| **Team collaboration** | Share and manage workloads and points as a team |
+| **Template deployment** | Create workloads quickly from pre-configured templates |
 
 ---
 
-## Core technology
+## **Core Technologies**
 
-### Heterogeneous GPU Pooling
-GPUs from different manufacturers and models (RTX 3090, H100, etc.) are unified into a single managed pool.  
-Choose the right GPU for each workload with full flexibility.
+### **Heterogeneous GPU Pooling**
+GPUs from various manufacturers and models (RTX 3090, H100, and more) are managed as a single pool.<br>
+You can flexibly choose the GPU that fits your workload.
 
-### Container-Based Multi-Tenancy
-Container isolation allows multiple users to share the same GPU simultaneously — securely.  
-Data security and environment consistency are guaranteed across all tenants.
+### **Container-based Multi-tenancy**
+Container isolation lets multiple users safely share the same GPU at the same time.<br>
+It ensures both data security and environment consistency.
 
-### Blockchain-Based Fair Compensation
-A patented distributed contribution tracking system ensures transparent, fair payouts to every GPU provider.
-
----
-
-## Get started
-
-<!-- Card UI (Mintlify): replace with CardGroup cols=3 -->
-
-- **[Run your first workload](../workload/workload-dashboard.en.md)** — Deploy a GPU workload in under 5 minutes
-- **[Pricing & plans](https://gcube.ai/en/price)** — Explore cost-efficient options across tiers
-- **[Ollama + LLM serving](../platform-guide/ollama-api.en.md)** — Serve open-source LLMs directly on gcube
+### **Blockchain-based Fair Rewards**
+A patented distributed contribution calculation system gives providers transparent and fair rewards.
 
 ---
 
-## Awards & recognition
+## **Get Started Quickly**
 
-- 🏆 **CES 2026 Innovation Award** — Recognized for global technology innovation
-- 🔬 **Selected for Korean Ministry of Science & ICT R&D Program**
-- 💰 **Pre-Series A — ₩3B raised** (Naver Cloud · BNK Venture Investment · TS Investment)
+- **[Get started with workloads](../workload/workload-dashboard.en.md)** — Run your first GPU workload in 5 minutes
+- **[Pricing & plans](https://gcube.ai/en/price)** — Check cost-efficient plans by tier
+- **[Ollama + API serving](../platform-guide/ollama-api.en.md)** — Serve open-source LLMs on gcube right away
+
+---
+
+## **Awards & Recognition**
+
+- 🏆 **CES Innovation Awards® 2026** Honoree, Artificial Intelligence category
+- 🔬 **WIS 2026** Grand Prize for New Technology and Product Presentation by Innovative Companies (Minister of Science and ICT Award)
+- 🥇 **Try Everything 2025** Seoul Unicorn Challenge Special Award (Global AI Impact Award)
+- 💰 **Raised KRW 3 billion in Pre-A funding**
 
 ---
 
 <div style="text-align: center;" markdown>
-[Next: Create Account →](sign-up.en.md){ .md-button .md-button--primary }
+[Next: Create an Account →](sign-up.en.md){ .md-button .md-button--primary }
 </div>

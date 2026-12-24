@@ -1,77 +1,77 @@
-# **Workload VS Code Extension Access**
+# **Connect to Workloads with the VS Code Extension**
 
-Connect remotely to your workload container using the gcube extension in VS Code.
+Use the gcube extension in VS Code to connect remotely to a workload container.
 
 !!! tip
-    With the gcube VS Code extension, you can directly access your gcube workload container from your local VS Code environment to edit files, run code, and debug.
+    With the gcube VS Code extension, you can connect directly to a gcube workload container from your local VS Code to edit files, run code, and debug.
 
 ---
 
-## **Execution Flow Summary**
+## **Flow Overview**
 
 ```
-VSCode → gcube Extension → Platform API → GPU Workload Creation → Pod Execution
+VS Code → gcube Extension → Platform API → Create GPU workload → Run Pod
 ```
 
 | Step | Description |
 |---|---|
-| Step 1 | The developer sends a Tunnel Setup request to the gcube Platform via the gcube Extension in VSCode. |
-| Step 2 | The gcube Platform creates a Pod on a GPU Node and installs VSCode Server and configures the Tunnel inside the Pod. |
-| Step 3 | Once the VSCode Server inside the Pod is ready, it sends the Auth URL and Code needed for authentication to the gcube Extension. |
-| Step 4 | Once GitHub authentication is complete, a Tunnel is established between VSCode Server ↔ VSCode Tunnel ↔ GitHub Site. |
-| Step 5 | The developer connects to the remote Pod environment through the VSCode Tunnel from their local VSCode. |
+| Step 1 | The developer requests Tunnel Setup from the gcube Platform through the gcube Extension in VS Code. |
+| Step 2 | The gcube Platform creates a Pod on a GPU Node, installs VS Code Server, and configures the Tunnel. |
+| Step 3 | When VS Code Server in the Pod is ready, it sends the Auth URL and Code needed for authentication to the gcube Extension. |
+| Step 4 | After GitHub authentication, a Tunnel is set up between VS Code Server ↔ VS Code Tunnel ↔ GitHub Site. |
+| Step 5 | The developer connects to the remote Pod environment from local VS Code through the VS Code Tunnel. |
 
 ---
 
 ## **Before You Begin**
 
-- The workload must be in **Deployed** status.
-- Complete all preparation steps below before proceeding.
+- The workload must be in the **Running** state.
+- Complete all of the preparations below before you start.
 
 ---
 
-## **Step 1 — Prepare Required Accounts**
+## **Step 1 — Prepare the Required Accounts**
 
-### GitHub Account
+### **GitHub Account**
 
-Required for the following:
+Required for:
 
-- Creating a Git Repository
+- Creating a Git repository
 - Running GitHub Actions
-- Registering GHCR (GitHub Container Registry) images
-- Issuing a GitHub PAT token
+- Registering images in GHCR (GitHub Container Registry)
+- Issuing a GitHub PAT (Personal Access Token)
 
-!!! note "GitHub PAT Issuance Scopes"
-    Issue using the classic method and check the following scopes: `repo`, `workflow`, `write:packages`, `delete:packages`
+!!! note "GitHub PAT scopes"
+    Issue a classic token and check the `repo`, `workflow`, `write:packages`, and `delete:packages` scopes.
 
-### gcube Account
+### **gcube Account**
 
-Required for the following:
+Required for:
 
 - Creating workloads
 - Allocating GPU resources
-- Accessing and running Pods
-- Generating service URLs
+- Connecting to and running Pods
+- Creating service URLs
 
 !!! note
-    The gcube Access Token must be requested from an administrator.
+    To issue a gcube Access Token, click your name at the top right of the console → **Manage Account > gcube Access Token**. ([Access Tokens and Notification Settings](../sign-up/account-settings.en.md))
 
 ---
 
 ## **Step 2 — Install Visual Studio Code**
 
-Download and install from the [VS Code official site](https://code.visualstudio.com/).
+Install it from the [official VS Code site](https://code.visualstudio.com/).
 
 - The latest version is recommended (minimum version: 1.96.0)
-- After installation, verify that the Extensions menu is accessible.
+- After installation, check that you can open the Extensions menu.
 
 ---
 
-## **Step 3 — Install Required Extensions**
+## **Step 3 — Install the Required Extensions**
 
-Install the following extensions before using the gcube Extension.
+Install the following extensions first so that the gcube Extension works properly.
 
-| Extension Name | Provider | Version |
+| Extension name | Publisher | Version |
 |---|---|---|
 | Remote - SSH | Microsoft | 0.120.0 |
 | Remote - Tunnels | Microsoft | 1.5.2 |
@@ -79,46 +79,46 @@ Install the following extensions before using the gcube Extension.
 | Container Tools | Microsoft | 2.1.0 |
 | Docker Extension Pack | Jun Han | 0.0.1 |
 
-**How to install:**
+**How to install**
 
-1. Click the **Extensions** icon in the left sidebar of VSCode.
+1. Click the **Extensions** icon on the left side of VS Code.
 2. Search for the extension name.
 3. Click the **Install** button.
 
 ![001_vscode-extension](img_en/vscode-extension/001_vscode-extension.png)
 
 !!! note
-    It is recommended to restart VSCode after installation is complete.
+    Restarting VS Code after installation is recommended.
 
 ---
 
-## **Step 4 — Install gcube Extension**
+## **Step 4 — Install the gcube Extension**
 
-1. Type `gcube` in the VSCode Extensions search bar.
-2. Find **gcube Extension** (provider: Data Alliance) and click the **Install** button.
+1. Enter `gcube` in the VS Code Extensions search box.
+2. Find **gcube Extension** (publisher: Data Alliance) and click the **Install** button.
 
     ![002_vscode-extension](img_en/vscode-extension/002_vscode-extension.png)
 
-3. Once installed, the **GCUBE WORKLOADS** menu will appear in the left Explorer area.
+3. When installation is complete, the **gcube WORKLOADS** menu appears in the Explorer area on the left.
 
     ![003_vscode-extension](img_en/vscode-extension/003_vscode-extension.png)
 
 ---
 
-## **Step 5 — Configure gcube Extension**
+## **Step 5 — Configure the gcube Extension**
 
-After installing the extension, complete the initial setup to connect with the gcube platform.
+After installing the extension, configure it to connect to the gcube platform.
 
-**Settings path:** Extensions → gcube Extension → Click **Manage** button → Select **Settings**
+**Settings path**: Extensions → gcube Extension → click the **Manage** button → select **Settings**
 
 ![004_vscode-extension](img_en/vscode-extension/004_vscode-extension.png)
 
-Enter the following items accurately.
+Enter each item exactly as shown below.
 
 | Item | Value |
 |---|---|
-| gcube User ID | Your gcube personal ID |
-| gcube Access Token | Token issued by administrator |
+| gcube User ID | Your gcube ID |
+| gcube Access Token | The token issued in **Manage Account > gcube Access Token** |
 | gcube Platform URL | `https://api.gcube.ai` |
 | gcube Websocket Base URL | `wss://console.gcube.ai:61443` |
 | Log Refresh Interval | `2000` |
@@ -126,23 +126,23 @@ Enter the following items accurately.
 ![005_vscode-extension](img_en/vscode-extension/005_vscode-extension.png)
 
 !!! warning
-    All items must be entered accurately for a successful connection. Request the Access Token from your administrator.
+    The connection works only when every item is entered correctly. You can issue an access token on the [gcube Access Token](https://gcube.ai/en/demand/user/access-token) page of the console.
 
 ---
 
-## **Step 6 — Verify Setup**
+## **Step 6 — Check the Setup**
 
-When setup is complete, the **GCUBE WORKLOADS** area will display your existing workload list.
+When the setup is complete, your existing workloads appear in the **gcube WORKLOADS** area.
 
 ![006_vscode-extension](img_en/vscode-extension/006_vscode-extension.png)
 
-If no workloads appear, refer to the table below to check your settings.
+If the list does not appear, check your settings again with the table below.
 
-| Issue | Cause |
+| Problem | Cause |
 |---|---|
-| Workload list not displayed | Access Token error |
-| Connection failure message | Platform URL typo |
-| Remote item not shown | Remote - Tunnels not installed |
+| Workload list does not appear | Access Token error |
+| Connection failure message | Typo in the Platform URL |
+| Remote items are not shown | Remote - Tunnels is not installed |
 
 ---
 

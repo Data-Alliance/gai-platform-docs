@@ -13,7 +13,7 @@
 
 | 구성 | 컨테이너 A | 컨테이너 B |
 |---|---|---|
-| 이미지 | `ollama/ollama:latest` | `open-webui/open-webui:latest` |
+| 이미지 | `ollama/ollama:latest` | `ghcr.io/open-webui/open-webui:ollama` |
 | 역할 | LLM 추론 서버 | 채팅 UI |
 | 포트 | 11434 | 8080 |
 
@@ -33,51 +33,56 @@ Ollama(추론 서버)와 Open WebUI(채팅 인터페이스)를 하나의 워크�
 
 | 항목 | 입력값 |
 |---|---|
-| 저장소 유형 | 도커허브 |
+| 레지스트리 유형 | Docker Hub |
 | 컨테이너 이미지 | `ollama/ollama:latest` |
-| 컨테이너 포트 | 11434 (자동 입력) |
+| 컨테이너 포트 | 11434 (이미지 검증 시 자동 입력) |
 
-![스크린샷: 첫 번째 컨테이너 설정 화면](img/example-multi-container/001_첫_번째_컨테이너_설정_화면.png)
+![001_example-multi-container](img/example-multi-container/001_example-multi-container.png)
+
+!!! tip
+    `ollama/ollama`는 공개 이미지라 **레지스트리 인증 정보**를 체크하지 않아도 됩니다. Docker Hub 인증 정보가 등록되어 있으면 자동으로 체크됩니다.
 
 ### **② 두 번째 컨테이너 추가**
 
-1. **컨테이너 추가** 버튼을 클릭합니다.
+1. 워크로드 생성 Step2에서 **컨테이너 #1** 탭 옆의 **+** 버튼을 클릭합니다.
 
-    ![스크린샷: 컨테이너 추가 버튼](img/example-multi-container/002_컨테이너_추가_버튼_화면.png)
+    ![002_example-multi-container](img/example-multi-container/002_example-multi-container.png)
 
 2. 두 번째 컨테이너 정보를 입력합니다.
 
     | 항목 | 입력값 |
     |---|---|
-    | 저장소 유형 | 깃허브(GitHub) |
-    | 컨테이너 이미지 | `open-webui/open-webui:ollama` |
-    | 컨테이너 포트 | 8080 (자동 입력) |
+    | 레지스트리 유형 | GitHub |
+    | 컨테이너 이미지 | `ghcr.io/open-webui/open-webui:ollama` |
+    | 컨테이너 포트 | 8080 (이미지 검증 시 자동 입력) |
 
-    ![스크린샷: 두 번째 컨테이너 설정 화면](img/example-multi-container/003_두_번째_컨테이너_설정_화면.png)
+    ![003_example-multi-container](img/example-multi-container/003_example-multi-container.png)
 
-### **③ GPU 선택**
+    !!! note
+        GitHub 이미지는 검증이 끝나면 `ghcr.io/` 접두사가 빠진 경로(`open-webui/open-webui:ollama`)로 표시됩니다.
+
+### **③ GPU 설정**
 
 | 항목 | 입력값 |
 |---|---|
-| GPU 모델 | RTX 5090 |
-| GPU 메모리 | 32GB |
+| GPU | TIER2 RTX 5090 × 1 / 32GB |
+| 레플리카 | 1 |
 
-![스크린샷: GPU 선택 화면](img/example-multi-container/004_GPU_선택_화면.png)
+![004_example-multi-container](img/example-multi-container/004_example-multi-container.png)
 
-### **④ 등록 완료**
+### **④ 최종 배포**
 
-1. 총 예상 금액을 확인합니다.
+1. **컨테이너 설정** 요약에서 **컨테이너 #1 / #2** 탭을 눌러 각 컨테이너 설정을 확인하고, 총 예상 금액을 확인합니다.
 
-    ![스크린샷: 총 예상 금액 화면](img/example-multi-container/005_총_예산_금액_화면.png)
+    ![005_example-multi-container](img/example-multi-container/005_example-multi-container.png)
 
-2. 즉시 배포를 선택하고 **등록** 버튼을 클릭합니다.
+2. 배포 방식으로 **즉시 배포**를 선택하고 **배포** 버튼을 클릭합니다.
 
 ---
 
 ## **배포 후 확인**
 
-워크로드 세부 정보의 **배포 상태** 탭에서 등록한 컨테이너가 모두 실행 중인지 확인합니다.
-![스크린샷: 배포 상태 탭 — 컨테이너 실행 확인](img/example-multi-container/006_배포_상태_탭_화면.png)
+워크로드 상세 화면의 노드 아래 컨테이너 목록과 **이벤트**에서 두 컨테이너가 모두 실행 중인지 확인합니다. **HTTP 서비스** 영역에서 컨테이너별 서비스 URL을 확인할 수 있습니다. ([워크로드 관리 및 상세](workload-detail.ko.md))
 
 !!! warning
     컨테이너 간 통신이 필요한 경우 (예: Open WebUI → Ollama 호출) 포트와 환경변수 설정을 사전에 확인하세요.
@@ -85,5 +90,5 @@ Ollama(추론 서버)와 Open WebUI(채팅 인터페이스)를 하나의 워크�
 ---
 
 <div style="text-align: center;" markdown>
-[다음: 워크로드 배포 →](deploy-workload.ko.md){ .md-button .md-button--primary }
+[다음: 워크로드 템플릿 →](workload-templates.ko.md){ .md-button .md-button--primary }
 </div>

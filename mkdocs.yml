@@ -22,22 +22,34 @@ plugins:
             # A — 시작하기
             시작하기: Getting Started
             gcube란?: What is gcube?
-            계정 만들기: Create Account
-            프로필 설정: Profile Setup
-            저장소 관리: Storage Management
-            공급자인가요, 소비자인가요?: Provider or Consumer?
+            계정 만들기: Create an Account
+            프로필 설정: Profile Settings
+            액세스 토큰 및 알림 설정: Access Tokens & Notifications
+            설정 (레지스트리 인증·외부 저장소): Settings (Registry & Storage)
+            포인트 충전 및 결제 내역: Points & Payments
+            배포 모드와 공유 모드: Deploy Mode & Share Mode
+            고객 지원 및 공지사항: Support & Announcements
             # B — GPU 사용하기 (워크로드 소비자)
             GPU 워크로드 사용하기: Use GPU
             워크로드 대시보드: Workload Dashboard
-            워크로드 등록하기: Register Workload
-            멀티 GPU 워크로드 등록: Register Multi-GPU Workload
-            멀티 컨테이너 등록 예시: Multi-Container Registration Example
-            워크로드 배포: Deploy Workload
-            워크로드 SSH 터미널 접속: SSH Terminal Access
-            워크로드 VS Code 익스텐션: VS Code Extension Access
+            워크로드 생성하기: Create a Workload
+            멀티 GPU 워크로드 등록: Register a Multi-GPU Workload
+            멀티 컨테이너 등록 예시: Multi-container Example
+            워크로드 템플릿: Workload Templates
+            워크로드 배포: Deploy a Workload
+            워크로드 관리 및 상세: Manage Workloads & Details
+            예약/스케줄 배포: Scheduled Deployment
+            컨테이너 터미널·SSH 접속: Container Terminal & SSH Access
+            워크로드 VS Code 익스텐션: VS Code Extension
             모니터링: Monitoring
-            이용내역 확인: Check Usage History
-            워크로드 종료: Terminate Workload
+            이용내역 확인: Check Usage Details
+            워크로드 지출 내역: Workload Expenses
+            워크로드 종료: Stop a Workload
+            # 팀
+            팀으로 사용하기: Use as a Team
+            팀 만들기 및 전환: Create & Switch Teams
+            멤버 초대 및 역할: Invite Members & Roles
+            팀 설정: Team Settings
             # C — GPU 공유하기 (노드 공급자)
             GPU 공유하기: Share GPU
             노드 대시보드: Node Dashboard
@@ -52,9 +64,9 @@ plugins:
             문제 해결 (Troubleshooting): Troubleshooting
             # D — AI 모델 실행하기
             AI 모델 실행하기: Run AI Models
-            Ollama - 외부 API 버전: Run Ollama - API 
-            Ollama - SSH 접속 버전: Run Ollama - SSH
-            ComfyUI + WebUI 실행하기: Run OpenWebUI + ComfyUI
+            Ollama - 외부 API 버전: Ollama - External API
+            Ollama - SSH 접속 버전: Ollama - SSH
+            Open WebUI + ComfyUI 실행하기: Run Open WebUI + ComfyUI
             OpenClaw 실행하기: Run OpenClaw
             # E — gcube CLI
             gcube CLI: gcube CLI
@@ -99,7 +111,7 @@ theme:
 extra_css:
   - stylesheets/extra.css
 extra:
-  homepage: https://console.gcube.ai/
+  homepage: https://gcube.ai/
   alternate:
     - name: 한국어
       link: /gai-platform-docs/
@@ -158,19 +170,30 @@ nav:
     - gcube란?: user-guide/sign-up/what-is-gcube.md
     - 계정 만들기: user-guide/sign-up/sign-up.md
     - 프로필 설정: user-guide/sign-up/profile-settings.md
-    - 저장소 관리: user-guide/sign-up/storage-management.md
-    - 공급자인가요, 소비자인가요?: user-guide/sign-up/provider-vs-consumer.md
+    - 액세스 토큰 및 알림 설정: user-guide/sign-up/account-settings.md
+    - 설정 (레지스트리 인증·외부 저장소): user-guide/sign-up/storage-management.md
+    - 포인트 충전 및 결제 내역: user-guide/sign-up/point-payment.md
+    - 배포 모드와 공유 모드: user-guide/sign-up/provider-vs-consumer.md
+    - 고객 지원 및 공지사항: user-guide/sign-up/support.md
   - GPU 워크로드 사용하기:
     - 워크로드 대시보드: user-guide/workload/workload-dashboard.md
-    - 워크로드 등록하기: user-guide/workload/register-workload.md
+    - 워크로드 생성하기: user-guide/workload/register-workload.md
     - 멀티 GPU 워크로드 등록: user-guide/workload/multi-gpu-workload.md
     - 멀티 컨테이너 등록 예시: user-guide/workload/example-multi-container.md
+    - 워크로드 템플릿: user-guide/workload/workload-templates.md
     - 워크로드 배포: user-guide/workload/deploy-workload.md
-    - 워크로드 SSH 터미널 접속: user-guide/workload/ssh-terminal.md
+    - 워크로드 관리 및 상세: user-guide/workload/workload-detail.md
+    - 예약/스케줄 배포: user-guide/workload/schedule-deploy.md
+    - 컨테이너 터미널·SSH 접속: user-guide/workload/ssh-terminal.md
     - 워크로드 VS Code 익스텐션: user-guide/workload/vscode-extension.md
     - 모니터링: user-guide/workload/workload-monitoring.md
     - 이용내역 확인: user-guide/workload/check-usage.md
+    - 워크로드 지출 내역: user-guide/workload/expense-history.md
     - 워크로드 종료: user-guide/workload/stop-workload.md
+  - 팀으로 사용하기:
+    - 팀 만들기 및 전환: user-guide/team/create-team.md
+    - 멤버 초대 및 역할: user-guide/team/team-members.md
+    - 팀 설정: user-guide/team/team-settings.md
   - GPU 공유하기:
     - 노드 대시보드: user-guide/node/node-dashboard.md
     - 노드 연결하기: user-guide/node/connect-node.md
@@ -185,7 +208,7 @@ nav:
   - AI 모델 실행하기:
     - Ollama - 외부 API 버전: user-guide/platform-guide/ollama-api.md
     - Ollama - SSH 접속 버전: user-guide/platform-guide/ollama-ssh.md
-    - ComfyUI + WebUI 실행하기: user-guide/platform-guide/openwebui-comfyui.md
+    - Open WebUI + ComfyUI 실행하기: user-guide/platform-guide/openwebui-comfyui.md
     - OpenClaw 실행하기: user-guide/platform-guide/openclaw-user-guide.md
   - gcube CLI:
     - CLI 시작하기: user-guide/gcube-cli/cli-overview.md
